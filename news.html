@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교회 소식 | 강북안디옥교회</title>
+  <link rel="stylesheet" href="./styles.css?v=news-1">
+  <script src="./public/config.js" defer></script>
+  <script src="./site-nav.js?v=news-1" defer></script>
+  <script src="./account.js?v=news-1" defer></script>
+  <script src="./news.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html"><img class="brand-mark" src="./public/assets/logo.png" alt=""><span>강북안디옥교회</span></a>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="주요 메뉴"></nav>
+  </div></header>
+  <main class="news-section">
+    <div class="content-wrap">
+      <h1>교회 소식</h1>
+      <label>정렬 <select id="news-sort"><option value="new">가장 최신 순</option><option value="old">가장 오래된 순</option></select></label>
+      <div id="news-list" class="news-grid" aria-live="polite"></div>
+    </div>
+  </main>
+</body>
+</html>

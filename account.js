@@ -7,7 +7,9 @@ async function setupAccountNavigation() {
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
     const supabase = createClient(accountConfig.supabaseUrl, accountConfig.supabaseKey);
 
+    let renderVersion = 0;
     const render = async (session) => {
+      const version = ++renderVersion;
       document.querySelectorAll(".footer-admin-link").forEach((link) => {
         link.hidden = Boolean(session?.user);
       });
@@ -25,6 +27,8 @@ async function setupAccountNavigation() {
         }
 
         const { data: isAdmin, error } = await supabase.rpc("is_site_admin");
+        if (version !== renderVersion) return;
+        container.replaceChildren();
         if (error) console.warn("관리자 상태를 확인하지 못했습니다.", error.message);
         if (isAdmin) {
           const dashboard = document.createElement("a");

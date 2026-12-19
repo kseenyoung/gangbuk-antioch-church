@@ -136,23 +136,21 @@ function renderNews(rows) {
   rows.forEach((post) => {
     const article = document.createElement("article");
     article.className = "news-card";
-    const image = document.createElement("img");
-    image.src = safeHttpUrl(post.image_url) || "./public/assets/event-placeholder.png";
-    image.alt = "";
+    const image = safeHttpUrl(post.image_url) && post.image_url ? document.createElement("img") : null;
+    if (image) { image.src = safeHttpUrl(post.image_url); image.alt = ""; }
     const meta = document.createElement("div");
     meta.className = "news-meta";
     const time = document.createElement("time");
     time.dateTime = post.published_at;
     time.textContent = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" }).format(new Date(post.published_at));
-    const category = document.createElement("span");
-    category.textContent = "교회 소식";
-    meta.append(time, category);
+    meta.append(time);
     const title = document.createElement("h3");
     title.textContent = post.title;
     const summary = document.createElement("p");
     summary.className = "news-summary";
     summary.textContent = post.summary;
-    article.append(image, meta, title, summary);
+    if (image) article.append(image);
+    article.append(meta, title, summary);
     list.append(article);
   });
 }
@@ -260,6 +258,8 @@ async function loadPublicContent() {
       document.querySelectorAll(".brand span").forEach((element) => {
         if (settings.church_name) element.textContent = settings.church_name;
       });
+      const heroImage = settings.hero_image_url && safeHttpUrl(settings.hero_image_url);
+      if (heroImage) document.querySelector(".hero-photo")?.style.setProperty("--hero-image", `url(${JSON.stringify(heroImage)})`);
       setText(".hero-message p", settings.hero_message);
       const title = document.querySelector(".section-heading h1");
       if (title && settings.intro_title) title.textContent = settings.intro_title;

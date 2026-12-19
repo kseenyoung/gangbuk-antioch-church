@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#3059c8" />
     <title>관리자 | 강북안디옥교회</title>
-    <link rel="stylesheet" href="./styles.css?v=bulletin-menu-1" />
+    <link rel="stylesheet" href="./styles.css?v=news-cards-1" />
     <link rel="stylesheet" href="./admin.css?v=admin-cards-1" />
     <script src="./public/config.js" defer></script>
     <script src="./site-nav.js?v=bulletin-menu-1" defer></script>
     <script src="./account.js?v=all-pages-1" defer></script>
-    <script src="./admin.js?v=bulletin-save-1" defer></script>
+    <script src="./admin.js?v=news-cards-1" defer></script>
   </head>
   <body class="admin-page">
     <header class="site-header">
@@ -77,6 +77,7 @@
           <h3>교회 정보</h3>
           <form id="settings-form" class="settings-form">
             <label>교회 이름<input name="church_name" required /></label>
+            <label class="wide-field">홈 전경 사진 URL<input name="hero_image_url" type="url" /></label>
             <label>메인 문구<textarea name="hero_message" rows="3"></textarea></label>
             <label>소개 제목<input name="intro_title" /></label>
             <label>소개 내용<textarea name="intro_body" rows="3"></textarea></label>

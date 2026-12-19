@@ -2,7 +2,7 @@ const nav = document.querySelector(".primary-nav");
 const navGroups = [
   ["교회소개", [["교회소개", "./index.html#about"], ["담임목사 소개", "./pastor.html"], ["오시는길", "./index.html#directions"]]],
   ["예배와 말씀", [["예배안내", "./index.html#worship"], ["주보보기", "./bulletin.html"], ["사영리", "./four-laws.html"]]],
-  ["교회 소식", [["교회 소식", "./index.html#news"], ["갤러리", "./gallery.html"]]],
+  ["교회 소식", [["교회 소식", "./news.html"], ["갤러리", "./gallery.html"]]],
   ["참여", [["베타 의견 남기기", "./index.html#beta-feedback"]]]
 ];
 

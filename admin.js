@@ -316,7 +316,7 @@ async function enterDashboard(user) {
 async function saveSettings(event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const keys = ["church_name", "hero_message", "intro_title", "intro_body", "pastor_name", "pastor_title", "pastor_bio", "pastor_image_url", "phone", "address", "map_latitude", "map_longitude", "map_zoom"];
+  const keys = ["church_name", "hero_image_url", "hero_message", "intro_title", "intro_body", "pastor_name", "pastor_title", "pastor_bio", "pastor_image_url", "phone", "address", "map_latitude", "map_longitude", "map_zoom"];
   const rows = keys.map((key) => ({ key, value: String(form.elements.namedItem(key).value).trim(), updated_at: new Date().toISOString() }));
   const { error } = await supabase.from("site_settings").upsert(rows, { onConflict: "key" });
   if (error) setMessage(dashboardMessage, error.message, true);
