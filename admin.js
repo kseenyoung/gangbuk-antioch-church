@@ -325,7 +325,7 @@ async function saveSettings(event) {
 
 async function saveContentForm(event, table, fields, label) {
   event.preventDefault();
-  const form = event.currentTarget;
+  const form = event.target;
   const values = new FormData(form);
   const record = Object.fromEntries(fields.map((key) => [key, key === "sort_order" ? Number(values.get(key) || 0) : String(values.get(key) ?? "").trim()]));
   if (table === "bulletins") {
@@ -353,7 +353,7 @@ async function saveContentForm(event, table, fields, label) {
 
 async function saveService(event) {
   event.preventDefault();
-  const form = event.currentTarget;
+  const form = event.target;
   const values = new FormData(form);
   const record = {
     name: String(values.get("name")).trim(),
@@ -372,7 +372,7 @@ async function saveService(event) {
 
 async function saveNews(event) {
   event.preventDefault();
-  const form = event.currentTarget;
+  const form = event.target;
   const values = new FormData(form);
   const publishedAt = new Date(String(values.get("published_at")));
   if (Number.isNaN(publishedAt.valueOf())) {
