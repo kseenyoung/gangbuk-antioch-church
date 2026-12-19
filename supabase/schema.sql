@@ -135,6 +135,15 @@ create table if not exists public.bulletins (
   updated_at timestamptz not null default now()
 );
 
+alter table public.bulletins
+  add column if not exists worship_date date,
+  add column if not exists worship_type text check (worship_type in ('수요예배','금요예배','주일예배')),
+  add column if not exists prayer_elder text,
+  add column if not exists scripture text,
+  add column if not exists sermon_title text,
+  add column if not exists preacher text,
+  add column if not exists offering_prayer text;
+
 create table if not exists public.gallery_items (
   id uuid primary key default gen_random_uuid(),
   title text not null,

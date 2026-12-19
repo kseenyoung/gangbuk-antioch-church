@@ -37,10 +37,14 @@ async function load() {
       return;
     }
     if (pageType === "bulletin") {
-      const { data, error } = await client.from("bulletins").select("id,title,description,file_url,published_at").eq("is_published", true).order("published_at", { ascending: false });
+      const { data, error } = await client.from("bulletins").select("id,title,description,file_url,published_at,worship_date,worship_type,sermon_title,scripture,preacher,prayer_elder,offering_prayer").eq("is_published", true).order("published_at", { ascending: false });
       if (error) throw error;
       if (!data?.length) return setEmpty("등록된 주보가 없습니다. 새로운 주보를 준비하고 있습니다.");
-      root.innerHTML = data.map((item) => `<article class="bulletin-card"><div><time>${escapeHtml(dateLabel(item.published_at))}</time><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p></div><a class="outline-button" href="${escapeHtml(safeHttpsUrl(item.file_url) || "#")}" target="_blank" rel="noopener noreferrer">${item.title.includes("예시") ? "예시 확인" : "주보 보기"} <span aria-hidden="true">↗</span></a></article>`).join("");
+      root.innerHTML = data.map((item) => {
+        const url = safeHttpsUrl(item.file_url);
+        const details = [["예배 종류", item.worship_type], ["설교 제목", item.sermon_title], ["성경 말씀", item.scripture], ["설교 목사님", item.preacher], ["안수기도자", item.prayer_elder], ["봉헌기도자", item.offering_prayer]].filter(([, value]) => value);
+        return `<article class="bulletin-card"><div><time>${escapeHtml(dateLabel(item.worship_date || item.published_at))}</time><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p>${details.map(([label, value]) => `<p>${escapeHtml(label)} · ${escapeHtml(value)}</p>`).join("")}</div>${url ? `<a class="outline-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">주보 파일 보기 <span aria-hidden="true">↗</span></a>` : ""}</article>`;
+      }).join("");
       return;
     }
     const { data, error } = await client.from("gallery_items").select("id,title,description,image_url,event_date").eq("is_published", true).order("sort_order").order("event_date", { ascending: false });

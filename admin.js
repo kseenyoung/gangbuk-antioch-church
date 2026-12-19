@@ -139,11 +139,26 @@ function renderBulletinForm(item = {}) {
   const form = document.createElement("form");
   form.className = "editor-form bulletin-form";
   if (item.id) form.dataset.id = item.id;
+  const worshipType = document.createElement("label");
+  worshipType.textContent = "예배 종류";
+  const typeSelect = document.createElement("select");
+  typeSelect.name = "worship_type";
+  typeSelect.append(new Option("선택해 주세요", ""));
+  ["수요예배", "금요예배", "주일예배"].forEach((type) => typeSelect.append(new Option(type, type)));
+  typeSelect.value = item.worship_type ?? "";
+  worshipType.append(typeSelect);
   form.append(
     makeField("주보 제목", "title", item.title ?? "", "text", { required: true }),
-    makeField("게시 날짜", "published_at", item.published_at ?? new Date().toISOString().slice(0, 10), "date", { required: true }),
+    makeField("게시 날짜", "published_at", item.published_at ?? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date()), "date", { required: true }),
+    worshipType,
+    makeField("예배 일자", "worship_date", item.worship_date ?? "", "date"),
+    makeField("설교 제목", "sermon_title", item.sermon_title ?? ""),
+    makeField("성경 말씀", "scripture", item.scripture ?? ""),
+    makeField("설교 목사님", "preacher", item.preacher ?? ""),
+    makeField("안수기도자", "prayer_elder", item.prayer_elder ?? ""),
+    makeField("봉헌기도자", "offering_prayer", item.offering_prayer ?? ""),
     makeField("설명", "description", item.description ?? "", "textarea", { className: "wide-field" }),
-    makeField("PDF 주소", "file_url", item.file_url ?? "", "url", { className: "wide-field", required: true })
+    makeField("PDF 주소 (선택)", "file_url", item.file_url ?? "", "url", { className: "wide-field" })
   );
   const actions = document.createElement("div");
   actions.className = "editor-actions";
@@ -212,7 +227,7 @@ async function loadAdminContent() {
   const settingsResult = await supabase.from("site_settings").select("key,value");
   const servicesResult = await supabase.from("worship_services").select("id,name,time_text,sort_order,is_visible").order("sort_order");
   const newsResult = await supabase.from("news_posts").select("id,title,summary,image_url,published_at,is_published").order("published_at", { ascending: false });
-  const bulletinsResult = await supabase.from("bulletins").select("id,title,description,file_url,published_at,is_published").order("published_at", { ascending: false });
+  const bulletinsResult = await supabase.from("bulletins").select("id,title,description,file_url,published_at,is_published,worship_date,worship_type,prayer_elder,scripture,sermon_title,preacher,offering_prayer").order("published_at", { ascending: false });
   const galleryResult = await supabase.from("gallery_items").select("id,title,description,image_url,event_date,is_published,sort_order").order("sort_order").order("event_date", { ascending: false });
   const feedbackResult = await supabase.from("beta_feedback").select("id,category,message,created_at,is_reviewed").order("created_at", { ascending: false });
   for (const result of [settingsResult, servicesResult, newsResult, bulletinsResult, galleryResult, feedbackResult]) {
@@ -279,6 +294,15 @@ async function saveContentForm(event, table, fields, label) {
   const form = event.currentTarget;
   const values = new FormData(form);
   const record = Object.fromEntries(fields.map((key) => [key, key === "sort_order" ? Number(values.get(key) || 0) : String(values.get(key) ?? "").trim()]));
+  if (table === "bulletins") {
+    for (const key of ["worship_date", "worship_type", "prayer_elder", "scripture", "sermon_title", "preacher", "offering_prayer"]) {
+      if (!record[key]) record[key] = null;
+    }
+    if (Boolean(record.worship_date) !== Boolean(record.worship_type)) {
+      setMessage(dashboardMessage, "팝업에 표시하려면 예배 종류와 일자를 함께 입력해 주세요.", true);
+      return;
+    }
+  }
   record.is_published = values.has("is_published");
   record.updated_at = new Date().toISOString();
   const query = form.dataset.id
@@ -447,7 +471,7 @@ document.querySelector("#news-editor")?.addEventListener("click", (event) => {
 document.querySelector("#add-bulletin")?.addEventListener("click", () => document.querySelector("#bulletins-editor").prepend(renderBulletinForm()));
 document.querySelector("#add-gallery")?.addEventListener("click", () => document.querySelector("#gallery-editor").prepend(renderGalleryForm()));
 document.querySelector("#bulletins-editor")?.addEventListener("submit", (event) => {
-  if (event.target.matches(".bulletin-form")) saveContentForm(event, "bulletins", ["title", "description", "file_url", "published_at"], "주보").catch((error) => setMessage(dashboardMessage, error.message, true));
+  if (event.target.matches(".bulletin-form")) saveContentForm(event, "bulletins", ["title", "description", "file_url", "published_at", "worship_date", "worship_type", "prayer_elder", "scripture", "sermon_title", "preacher", "offering_prayer"], "주보").catch((error) => setMessage(dashboardMessage, error.message, true));
 });
 document.querySelector("#gallery-editor")?.addEventListener("submit", (event) => {
   if (event.target.matches(".gallery-form")) saveContentForm(event, "gallery_items", ["title", "description", "image_url", "event_date", "sort_order"], "갤러리 사진").catch((error) => setMessage(dashboardMessage, error.message, true));
