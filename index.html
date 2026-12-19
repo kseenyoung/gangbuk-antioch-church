@@ -10,9 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Hahmlet:wght@400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="./styles.css?v=all-pages-1" />
+    <link rel="stylesheet" href="./styles.css?v=bulletin-menu-1" />
+    <link rel="stylesheet" href="./bulletin-popup.css?v=1" />
     <script src="./public/config.js?v=kakao-map-2" defer></script>
-    <script src="./site-nav.js?v=all-pages-1" defer></script>
+    <script src="./site-nav.js?v=bulletin-menu-1" defer></script>
+    <script src="./bulletin-popup.js?v=1" defer></script>
     <script src="./account.js?v=all-pages-1" defer></script>
     <script src="./script.js?v=all-pages-1" defer></script>
   </head>
@@ -44,13 +46,6 @@
         <a href="#worship">예배안내</a>
         <a href="#directions">오시는길</a>
       </nav>
-
-      <section class="quick-links" aria-label="빠른 메뉴">
-        <a href="#about"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6" /></svg></span><span>교회소개</span></a>
-        <a href="#worship"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M6.5 8l-4 7h8l-4-7Zm11 0-4 7h8l-4-7ZM8 21h8" /></svg></span><span>예배안내</span></a>
-        <a href="./bulletin.html"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg></span><span>주보보기</span></a>
-        <a href="#directions"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.3" /></svg></span><span>오시는길</span></a>
-      </section>
 
       <section class="about-section content-section" id="about">
         <div class="section-heading">
@@ -144,6 +139,17 @@
         </div>
       </section>
     </main>
+
+    <dialog class="bulletin-popup" id="bulletin-popup" aria-labelledby="bulletin-popup-title">
+      <div class="bulletin-popup-inner">
+        <div class="bulletin-popup-heading"><p class="eyebrow">WORSHIP BULLETIN</p><h2 id="bulletin-popup-title">예배 주보</h2><p id="bulletin-popup-date"></p></div>
+        <dl id="bulletin-popup-details"></dl>
+        <div class="bulletin-popup-actions">
+          <label><input type="checkbox" id="bulletin-hide-today"> 하루 동안 안 보기</label>
+          <button type="button" id="bulletin-popup-close">닫기</button>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="site-footer" id="footer">
       <div class="footer-inner"><a class="brand footer-brand" href="./index.html#top"><img class="brand-mark" src="./public/assets/logo.png" alt="" /><span>강북안디옥교회</span></a><p id="footer-contact">서울 마포구 월드컵북로8길 32 · 전화 02-3143-0191</p><small>© 강북안디옥교회. All rights reserved.</small><a class="footer-admin-link" href="./admin.html?mode=login">관리자 로그인</a></div>

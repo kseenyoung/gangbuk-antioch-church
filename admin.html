@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#3059c8" />
     <title>관리자 | 강북안디옥교회</title>
-    <link rel="stylesheet" href="./styles.css?v=all-pages-1" />
-    <link rel="stylesheet" href="./admin.css?v=password-reset-1" />
+    <link rel="stylesheet" href="./styles.css?v=bulletin-menu-1" />
+    <link rel="stylesheet" href="./admin.css?v=admin-cards-1" />
     <script src="./public/config.js" defer></script>
-    <script src="./site-nav.js?v=all-pages-1" defer></script>
+    <script src="./site-nav.js?v=bulletin-menu-1" defer></script>
     <script src="./account.js?v=all-pages-1" defer></script>
-    <script src="./admin.js?v=password-reset-1" defer></script>
+    <script src="./admin.js?v=bulletin-save-1" defer></script>
   </head>
   <body class="admin-page">
     <header class="site-header">
@@ -60,7 +60,20 @@
         </div>
         <p class="admin-message" id="dashboard-message" role="status" aria-live="polite"></p>
 
-        <section class="admin-card">
+        <div class="admin-overview" id="admin-overview" aria-label="관리 항목 선택">
+          <p class="admin-help">관리할 항목을 선택하세요.</p>
+          <div class="admin-category-grid">
+            <button type="button" class="admin-category" data-category="settings"><strong>교회 정보</strong><span>교회 소개, 목사님, 연락처</span></button>
+            <button type="button" class="admin-category" data-category="services"><strong>예배 시간</strong><span>예배 일정과 시간 관리</span></button>
+            <button type="button" class="admin-category" data-category="news"><strong>교회 소식</strong><span>홈페이지 소식 등록과 수정</span></button>
+            <button type="button" class="admin-category" data-category="bulletins"><strong>주보 관리</strong><span>예배별 주보 추가와 수정</span></button>
+            <button type="button" class="admin-category" data-category="gallery"><strong>갤러리 관리</strong><span>활동 사진 등록과 수정</span></button>
+            <button type="button" class="admin-category" data-category="feedback"><strong>베타 사용자 의견</strong><span>방문자 의견 확인</span></button>
+          </div>
+        </div>
+        <button class="admin-secondary-button admin-return" id="admin-return" type="button" hidden>‹ 관리 항목 목록</button>
+
+        <section class="admin-card" data-admin-category="settings" hidden>
           <h3>교회 정보</h3>
           <form id="settings-form" class="settings-form">
             <label>교회 이름<input name="church_name" required /></label>
@@ -82,27 +95,27 @@
           </form>
         </section>
 
-        <section class="admin-card">
+        <section class="admin-card" data-admin-category="services" hidden>
           <div class="admin-card-heading"><h3>예배 시간</h3><button class="admin-secondary-button" type="button" id="add-service">예배 추가</button></div>
           <div class="editor-list" id="services-editor"></div>
         </section>
 
-        <section class="admin-card">
+        <section class="admin-card" data-admin-category="news" hidden>
           <div class="admin-card-heading"><h3>교회 소식</h3><button class="admin-secondary-button" type="button" id="add-news">소식 추가</button></div>
           <div class="editor-list" id="news-editor"></div>
         </section>
 
-        <section class="admin-card">
-          <div class="admin-card-heading"><div><h3>주보 관리</h3><p class="admin-help">PDF 링크를 등록하면 방문자가 브라우저에서 주보를 확인할 수 있습니다.</p></div><button class="admin-secondary-button" type="button" id="add-bulletin">주보 추가</button></div>
+        <section class="admin-card" data-admin-category="bulletins" hidden>
+          <div class="admin-card-heading"><div><h3>주보 관리</h3><p class="admin-help">예배 종류와 일자를 입력하고 게시하면 홈페이지 팝업에 표시됩니다. PDF 주소는 선택입니다. 예배 시간은 팝업에 고정 표시됩니다.</p></div><button class="admin-primary-button" type="button" id="add-bulletin">＋ 주보 추가</button></div>
           <div class="editor-list" id="bulletins-editor"></div>
         </section>
 
-        <section class="admin-card">
+        <section class="admin-card" data-admin-category="gallery" hidden>
           <div class="admin-card-heading"><div><h3>갤러리 관리</h3><p class="admin-help">같은 활동의 사진은 사진 제목과 날짜를 동일하게 등록하면 방문자가 한 번에 모아 볼 수 있습니다.</p></div><button class="admin-secondary-button" type="button" id="add-gallery">사진 추가</button></div>
           <div class="editor-list" id="gallery-editor"></div>
         </section>
 
-        <section class="admin-card">
+        <section class="admin-card" data-admin-category="feedback" hidden>
           <div class="admin-card-heading"><div><h3>베타 사용자 의견</h3><p class="admin-help">방문자가 보낸 의견은 관리자만 확인할 수 있습니다.</p></div><button class="admin-secondary-button" type="button" id="refresh-feedback">새로고침</button></div>
           <div class="feedback-admin-list" id="feedback-editor"></div>
         </section>

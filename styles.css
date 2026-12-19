@@ -108,6 +108,19 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .account-status { color: inherit; }
 .account-logout { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .account-logout:hover, .account-logout:focus-visible { text-decoration: underline; }
+.nav-group { position: relative; }
+.nav-group-toggle { width: 100%; min-height: 44px; padding: 0; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.nav-group-toggle::after { content: "⌄"; font-size: 13px; }
+.nav-submenu { display: grid; gap: 0; }
+.nav-submenu[hidden] { display: none; }
+.nav-submenu a { padding: 10px 14px; font-size: 14px; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: #e9efff; color: #244ba7; }
+@media (max-width: 1019px) {
+  .primary-nav { max-height: calc(100vh - 76px); overflow-y: auto; background: #3059c8; }
+  .nav-group { border-bottom: 1px solid #ffffff38; }
+  .nav-submenu { padding: 0 0 8px 8px; }
+  .nav-submenu a { border-radius: 6px; }
+}
 .subpage-header-actions { display: flex; align-items: center; gap: 16px; }
 .subpage-header-actions .account-links { align-items: center; justify-content: flex-start; gap: 12px; padding: 0; font-size: 12px; }
 
@@ -185,6 +198,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .primary-nav > a::after { content: none; }
   .account-logout { font-size: 12px; }
   .account-links { flex: 0 0 auto; padding: 0 0 0 8px; gap: 10px; font-size: 11px; }
+  .nav-group-toggle { min-height: 40px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .nav-submenu { position: absolute; top: 100%; left: 0; min-width: 155px; padding: 6px; border: 1px solid #dce3f1; border-radius: 9px; background: #fff; color: #26334b; box-shadow: 0 8px 20px #172b5226; }
+  .nav-submenu a { border-radius: 5px; white-space: nowrap; }
 }
 
 @media (max-width: 600px) {
