@@ -30,6 +30,14 @@
 .admin-message { min-height: 1.5em; margin: 10px 0 0; color: #314e9d; font-size: 13px; line-height: 1.6; }
 .admin-message.is-error { color: #a42222; }
 .admin-dashboard[hidden], .auth-card[hidden] { display: none; }
+.admin-dashboard [hidden] { display: none; }
+.admin-category-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.admin-category { min-height: 116px; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; border: 1px solid #dce3ef; border-radius: 14px; background: #fff; color: #24324b; text-align: left; cursor: pointer; box-shadow: 0 6px 18px #192b4d0a; }
+.admin-category:hover, .admin-category:focus-visible { border-color: var(--blue); box-shadow: 0 6px 18px #3059c81c; }
+.admin-category strong { font-size: 17px; }
+.admin-category span { color: #667186; font-size: 13px; line-height: 1.5; }
+.admin-return { margin: 6px 0 0; }
+.is-new-bulletin { border-color: #9db0e4; background: #f7f9ff; }
 .dashboard-heading { margin: 44px 0 10px; display: flex; align-items: end; justify-content: space-between; gap: 15px; }
 .dashboard-heading h2 { font-size: 23px; }
 .admin-dashboard > .admin-message { margin-bottom: 14px; }
@@ -56,6 +64,8 @@
 .feedback-admin-message { margin: 12px 0 15px; color: #303846; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
 
 @media (max-width: 600px) {
+  .admin-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-category { min-height: 100px; padding: 13px; }
   .admin-main { padding-top: 30px; }
   .admin-back-link { max-width: 110px; text-align: right; }
   .auth-card, .admin-card { padding: 18px; }

@@ -9,6 +9,28 @@ const dashboardMessage = document.querySelector("#dashboard-message");
 const tabs = [...document.querySelectorAll(".auth-tab")];
 let supabase;
 
+const overview = document.querySelector("#admin-overview");
+const returnToOverview = document.querySelector("#admin-return");
+const categoryPanels = [...document.querySelectorAll("[data-admin-category]")];
+const categoryButtons = [...document.querySelectorAll("[data-category]")];
+let activeCategory = "";
+
+function showAdminCategory(category = "") {
+  activeCategory = categoryPanels.some((panel) => panel.dataset.adminCategory === category) ? category : "";
+  overview.hidden = Boolean(activeCategory);
+  returnToOverview.hidden = !activeCategory;
+  categoryPanels.forEach((panel) => { panel.hidden = panel.dataset.adminCategory !== activeCategory; });
+  if (activeCategory) returnToOverview.focus();
+  else categoryButtons.find((button) => button.dataset.category === category)?.focus();
+}
+
+categoryButtons.forEach((button) => button.addEventListener("click", () => showAdminCategory(button.dataset.category)));
+returnToOverview?.addEventListener("click", () => {
+  const previous = activeCategory;
+  showAdminCategory();
+  categoryButtons.find((button) => button.dataset.category === previous)?.focus();
+});
+
 function setMessage(element, message, isError = false) {
   if (!element) return;
   element.textContent = message;
@@ -138,11 +160,13 @@ function renderNewsForm(post = {}) {
 function renderBulletinForm(item = {}) {
   const form = document.createElement("form");
   form.className = "editor-form bulletin-form";
+  if (!item.id) form.classList.add("is-new-bulletin");
   if (item.id) form.dataset.id = item.id;
   const worshipType = document.createElement("label");
   worshipType.textContent = "예배 종류";
   const typeSelect = document.createElement("select");
   typeSelect.name = "worship_type";
+  typeSelect.required = true;
   typeSelect.append(new Option("선택해 주세요", ""));
   ["수요예배", "금요예배", "주일예배"].forEach((type) => typeSelect.append(new Option(type, type)));
   typeSelect.value = item.worship_type ?? "";
@@ -151,7 +175,7 @@ function renderBulletinForm(item = {}) {
     makeField("주보 제목", "title", item.title ?? "", "text", { required: true }),
     makeField("게시 날짜", "published_at", item.published_at ?? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date()), "date", { required: true }),
     worshipType,
-    makeField("예배 일자", "worship_date", item.worship_date ?? "", "date"),
+    makeField("예배 일자", "worship_date", item.worship_date ?? "", "date", { required: true }),
     makeField("설교 제목", "sermon_title", item.sermon_title ?? ""),
     makeField("성경 말씀", "scripture", item.scripture ?? ""),
     makeField("설교 목사님", "preacher", item.preacher ?? ""),
@@ -468,7 +492,16 @@ document.querySelector("#news-editor")?.addEventListener("click", (event) => {
   const form = button?.closest("form");
   if (form?.dataset.id) deleteRecord("news_posts", form.dataset.id, "교회 소식").catch((error) => setMessage(dashboardMessage, error.message, true));
 });
-document.querySelector("#add-bulletin")?.addEventListener("click", () => document.querySelector("#bulletins-editor").prepend(renderBulletinForm()));
+document.querySelector("#add-bulletin")?.addEventListener("click", () => {
+  const editor = document.querySelector("#bulletins-editor");
+  let form = editor.querySelector(".is-new-bulletin");
+  if (!form) {
+    form = renderBulletinForm();
+    editor.prepend(form);
+  }
+  form.elements.namedItem("title")?.focus();
+  form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
 document.querySelector("#add-gallery")?.addEventListener("click", () => document.querySelector("#gallery-editor").prepend(renderGalleryForm()));
 document.querySelector("#bulletins-editor")?.addEventListener("submit", (event) => {
   if (event.target.matches(".bulletin-form")) saveContentForm(event, "bulletins", ["title", "description", "file_url", "published_at", "worship_date", "worship_type", "prayer_elder", "scripture", "sermon_title", "preacher", "offering_prayer"], "주보").catch((error) => setMessage(dashboardMessage, error.message, true));
