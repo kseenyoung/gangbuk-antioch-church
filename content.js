@@ -43,7 +43,7 @@ async function load() {
       root.innerHTML = data.map((item) => {
         const url = safeHttpsUrl(item.file_url);
         const details = [["예배 종류", item.worship_type], ["설교 제목", item.sermon_title], ["성경 말씀", item.scripture], ["설교 목사님", item.preacher], ["안수기도자", item.prayer_elder], ["봉헌기도자", item.offering_prayer]].filter(([, value]) => value);
-        return `<article class="bulletin-card"><div><time>${escapeHtml(dateLabel(item.worship_date || item.published_at))}</time><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p>${details.map(([label, value]) => `<p>${escapeHtml(label)} · ${escapeHtml(value)}</p>`).join("")}</div>${url ? `<a class="outline-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">주보 파일 보기 <span aria-hidden="true">↗</span></a>` : ""}</article>`;
+        return `<article class="bulletin-card"><div><time>${escapeHtml(dateLabel(item.worship_date || item.published_at))}</time><h2>${escapeHtml(item.sermon_title || item.worship_type || item.title)}</h2><p>${escapeHtml(item.description)}</p>${details.filter(([label]) => label !== "설교 제목").map(([label, value]) => `<p>${escapeHtml(label)} · ${escapeHtml(value)}</p>`).join("")}</div>${url ? `<a class="outline-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">주보 파일 보기 <span aria-hidden="true">↗</span></a>` : ""}</article>`;
       }).join("");
       return;
     }
