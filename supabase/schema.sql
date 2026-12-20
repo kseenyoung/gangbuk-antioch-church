@@ -155,6 +155,7 @@ create table if not exists public.gallery_items (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.gallery_items add column if not exists media_urls text not null default '';
 
 alter table public.bulletins enable row level security;
 alter table public.gallery_items enable row level security;

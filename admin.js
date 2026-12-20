@@ -215,6 +215,7 @@ function renderGalleryForm(item = {}) {
     makeField("행사 날짜", "event_date", item.event_date ?? new Date().toISOString().slice(0, 10), "date", { required: true }),
     makeField("사진 설명", "description", item.description ?? "", "textarea", { className: "wide-field" }),
     makeField("이미지 주소", "image_url", item.image_url ?? "", "url", { className: "wide-field", required: true }),
+    makeField("추가 사진 및 영상 URL (한 줄에 하나, MP4 또는 YouTube)", "media_urls", item.media_urls ?? "", "textarea", { className: "wide-field" }),
     makeField("정렬 순서", "sort_order", item.sort_order ?? 0, "number", { min: 0 })
   );
   const actions = document.createElement("div");
@@ -262,7 +263,7 @@ async function loadAdminContent() {
   const servicesResult = await supabase.from("worship_services").select("id,name,time_text,sort_order,is_visible").order("sort_order");
   const newsResult = await supabase.from("news_posts").select("id,title,summary,image_url,published_at,is_published").order("published_at", { ascending: false });
   const bulletinsResult = await supabase.from("bulletins").select("id,title,description,file_url,published_at,updated_at,is_published,worship_date,worship_type,prayer_elder,scripture,sermon_title,preacher,offering_prayer").order("updated_at", { ascending: false });
-  const galleryResult = await supabase.from("gallery_items").select("id,title,description,image_url,event_date,is_published,sort_order").order("sort_order").order("event_date", { ascending: false });
+  const galleryResult = await supabase.from("gallery_items").select("id,title,description,image_url,media_urls,event_date,is_published,sort_order").order("sort_order").order("event_date", { ascending: false });
   const feedbackResult = await supabase.from("beta_feedback").select("id,category,message,created_at,is_reviewed").order("created_at", { ascending: false });
   for (const result of [settingsResult, servicesResult, newsResult, bulletinsResult, galleryResult, feedbackResult]) {
     if (result.error) throw result.error;
@@ -521,7 +522,7 @@ document.querySelector("#bulletins-editor")?.addEventListener("submit", (event) 
   if (event.target.matches(".bulletin-form")) saveContentForm(event, "bulletins", ["description", "file_url", "worship_date", "worship_type", "prayer_elder", "scripture", "sermon_title", "preacher", "offering_prayer"], "주보").catch((error) => setMessage(dashboardMessage, error.message, true));
 });
 document.querySelector("#gallery-editor")?.addEventListener("submit", (event) => {
-  if (event.target.matches(".gallery-form")) saveContentForm(event, "gallery_items", ["title", "description", "image_url", "event_date", "sort_order"], "갤러리 사진").catch((error) => setMessage(dashboardMessage, error.message, true));
+  if (event.target.matches(".gallery-form")) saveContentForm(event, "gallery_items", ["title", "description", "image_url", "media_urls", "event_date", "sort_order"], "갤러리").catch((error) => setMessage(dashboardMessage, error.message, true));
 });
 document.querySelector("#bulletins-editor")?.addEventListener("click", (event) => {
   const form = event.target.closest('[data-action="delete-bulletin"]')?.closest("form");

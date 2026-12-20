@@ -47,7 +47,7 @@ async function load() {
       }).join("");
       return;
     }
-    const { data, error } = await client.from("gallery_items").select("id,title,description,image_url,event_date").eq("is_published", true).order("sort_order").order("event_date", { ascending: false });
+    const { data, error } = await client.from("gallery_items").select("id,title,description,image_url,media_urls,event_date").eq("is_published", true).order("sort_order").order("event_date", { ascending: false });
     if (error) throw error;
     if (!data?.length) return setEmpty("등록된 사진이 없습니다. 교회 소식을 사진으로 나눌 예정입니다.");
     renderGallery(data);
@@ -122,6 +122,32 @@ function renderGalleryActivity(key, photos) {
     image.alt = `${photos[0].title} 사진 ${index + 1}`;
     image.loading = "lazy";
     grid.append(image);
+    (photo.media_urls || "").split(/\r?\n/).map(url => safeHttpsUrl(url.trim())).filter(Boolean).forEach(url => {
+      const parsed = new URL(url);
+      let youtubeId = "";
+      if (["www.youtube.com", "youtube.com"].includes(parsed.hostname)) youtubeId = parsed.searchParams.get("v") || "";
+      if (parsed.hostname === "youtu.be") youtubeId = parsed.pathname.slice(1);
+      if (/^[\w-]{11}$/.test(youtubeId)) {
+        const frame = document.createElement("iframe");
+        frame.src = `https://www.youtube-nocookie.com/embed/${youtubeId}`;
+        frame.title = "활동 영상";
+        frame.allowFullscreen = true;
+        frame.loading = "lazy";
+        grid.append(frame);
+      } else if (/\.(mp4|webm|ogg)$/i.test(parsed.pathname)) {
+        const video = document.createElement("video");
+        video.src = url;
+        video.controls = true;
+        video.preload = "metadata";
+        grid.append(video);
+      } else {
+        const extra = document.createElement("img");
+        extra.src = url;
+        extra.alt = "활동 사진";
+        extra.loading = "lazy";
+        grid.append(extra);
+      }
+    });
   });
   root.replaceChildren(back, title, date, description, grid);
 }

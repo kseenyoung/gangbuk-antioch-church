@@ -35,6 +35,7 @@
 .gallery-activity-description { margin: 12px 0 20px; color: #626a79; font-size: 14px; line-height: 1.7; }
 .gallery-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .gallery-photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #edf1f7; }
+.gallery-photo-grid video, .gallery-photo-grid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 .subpage-footer { padding: 22px max(20px, calc((100% - 1000px) / 2)); display: flex; justify-content: space-between; gap: 12px; background: #171b25; color: #e8ebf2; font-size: 12px; }
 @media (max-width: 700px) { .subpage-main { padding: 38px 0 58px; } .pastor-layout { grid-template-columns: 1fr; gap: 24px; padding: 18px; } .pastor-photo { width: min(100%, 360px); aspect-ratio: 4/3; margin: auto; } .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .gallery-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .bulletin-card { align-items: flex-start; flex-direction: column; padding: 18px; } }
 @media (max-width: 420px) { .gallery-grid { grid-template-columns: 1fr; } .subpage-heading h1 { font-size: 26px; } }
