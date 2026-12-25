@@ -1,0 +1,60 @@
+:root {
+  --blue: #781f32;
+  --gold: #e6c77d;
+  --pine: #214d40;
+  --pale-blue: #f4ead8;
+}
+.site-header {
+  background: linear-gradient(110deg, #591728, #862a3d 65%, #591728);
+  border-bottom: 2px solid var(--gold);
+}
+.site-header .brand { color: #fff5df; }
+.nav-group-toggle::after { color: var(--gold); }
+.section-nav { background: #214638; color: #f0e7d6; }
+.section-nav a.is-active::after { background: var(--gold); height: 2px; }
+.hero { background: #173c32; }
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #102c2640, transparent 35%, #172e2826);
+  border: 1px solid #e6c77d55;
+}
+.hero-message {
+  background: linear-gradient(115deg, #173d32, #285845 55%, #173d32);
+  color: #fff3d8;
+}
+.hero-message p { position: relative; z-index: 1; }
+.christmas-greeting {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 7px 16px;
+  border: 1px solid #e6c77d;
+  border-radius: 30px;
+  background: #173d32e8;
+  color: #ffe7ad;
+  font: 600 13px/1.5 Hahmlet, serif;
+  box-shadow: 0 4px 18px #13241c44;
+}
+.christmas-trim {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 38px;
+  pointer-events: none;
+  background: url("./public/assets/christmas-lights.svg") center top / 420px 38px repeat-x;
+}
+.worship-section, .news-section {
+  background: linear-gradient(180deg, #e9deca, #f7f1e5 48%, #fff 100%);
+}
+.eyebrow, .section-title .eyebrow, .section-heading .eyebrow { color: #78522b; }
+.site-footer, .subpage-footer { background: #173b31; border-top: 2px solid #b99b59; }
+.outline-button { border-color: #781f32; color: #781f32; }
+.outline-button:hover { background: #781f32; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .christmas-trim { animation: none; }
+}
